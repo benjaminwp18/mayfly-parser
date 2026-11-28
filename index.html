@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Mayfly Parser</title>
+        <link rel="stylesheet" href="style.css" type="text/css">
+    </head>
+    <body>
+        <header id="page-header">
+            <button id="theme-toggle">🌙</button>
+            <h1>Mayfly Parser</h1>
+        </header>
+        <label for="start-year">Starting year:</label>
+        <input type="text" name="start-year" id="start-year-input" placeholder="e.g. 2026">
+        <details>
+            <summary>Options</summary>
+            <div class="radio-buttons">
+                <span>Soil conductivity:</span><br>
+                <input type="radio" id="include-conductivity" name="conductivity" value="include">
+                <label for="include-conductivity">Include uncoverted/unitless conductivity measurements</label><br>
+                <input type="radio" id="na-conductivity" name="conductivity" value="na" checked>
+                <label for="na-conductivity">Include columns, but set all values to "NA"</label><br>
+                <input type="radio" id="exclude-conductivity" name="conductivity" value="exclude">
+                <label for="exclude-conductivity">Leave out conductivity columns</label><br>
+            </div>
+
+            <br>
+
+            <span>Conversions:</span><br>
+            <div class="radio-buttons">
+                <input type="radio" id="only-converted" name="conversion" value="converted" checked>
+                <label for="only-converted">Only include converted values</label><br>
+                <input type="radio" id="og-and-converted" name="conversion" value="both">
+                <label for="og-and-converted">Include both original and converted values (separate columns)</label><br>
+                <input type="radio" id="no-converted" name="conversion" value="original">
+                <label for="no-converted">Only include original values</label><br>
+            </div>
+
+            <br>
+
+            <details>
+                <summary>Conversion details</summary>
+                <span>If you have the snow depth (mm) from the sensor in cell A1, this formula calculates the real snow depth (cm):</span><br>
+                <code>=IF(OR(A1="",A1>=1604),"NA",ROUND(160.7-0.1*A1,1))</code>
+                <br>
+                <span>If you have the raw shallow or deep soil volumetric water content reading from the sensor in cell A1, this formula calculates the corresponding real VWC (PPH):</span><br>
+                <code>=IF(A1="","NA",ROUND(0.0003879*A1-0.6956,9))</code>
+            </details>
+        </details>
+        <!-- TODO: tests -->
+        <textarea id="txt-input-area" placeholder="TXT input"></textarea>
+        <button id="parse-button">Parse!</button>
+        <textarea id="csv-output-area" placeholder="CSV output"></textarea>
+        <textarea id="errors-area" readonly="true" placeholder="Errors (none)"></textarea>
+        <textarea id="warnings-area" readonly="true" placeholder="Warnings (none)"></textarea>
+        <script src="theme.js"></script>
+        <script src="main.js"></script>
+    </body>
+</html>
