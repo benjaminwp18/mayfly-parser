@@ -17,16 +17,6 @@
     --focus-color: #2563eb;
 }
 
-body {
-    font-size: 12pt;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text-color);
-    background-color: var(--page-background);
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
 body.dark-mode {
     color-scheme: dark;
 
@@ -40,6 +30,16 @@ body.dark-mode {
     --muted-color: #aab4c2;
     --border-color: #4b5563;
     --focus-color: #1d4ed8;
+}
+
+body {
+    font-size: 12pt;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: var(--page-background);
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 body > :not(h1) {
@@ -85,6 +85,11 @@ summary:focus-visible {
     outline-offset: 2px;
 }
 
+button {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+}
+
 input[type="radio"] {
     accent-color: var(--text-color);
 }
@@ -99,7 +104,7 @@ input::placeholder {
     user-select: none;
 }
 
-#parse-button {
+#parse-button, #download-link {
     display: block;
     width: 100%;
     height: 2em;
@@ -110,17 +115,30 @@ input::placeholder {
     border: 0;
     cursor: pointer;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
 }
 
-#parse-button:hover {
+#parse-button:hover, #download-link:hover {
     background-color: var(--primary-hover-background);
+}
+
+#download-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+#download-link.disabled {
+    cursor: default;
+    background-color: var(--muted-color);
 }
 
 #theme-toggle {
     position: absolute;
     right: 0;
     top: 0;
-    padding: .5em .5em;
+    padding: .79em .5em;
     border-radius: 100px;
     cursor: pointer;
 }

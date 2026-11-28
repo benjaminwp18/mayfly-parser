@@ -5,6 +5,9 @@ const ERRORS_AREA = document.getElementById('errors-area');
 const WARNINGS_AREA = document.getElementById('warnings-area');
 const PARSE_BUTTON = document.getElementById('parse-button');
 
+const DOWNLOAD_LINK = document.getElementById('download-link');
+let downloadURL = null;
+
 // These must match the `value` fields of the corresponding radio buttons
 const CONDUCTIVITY_SETTINGS = {
     INCLUDE: 'include',
@@ -55,7 +58,22 @@ PARSE_BUTTON.addEventListener('click', () => {
         document.querySelector('input[name="conversion"]:checked').value,
         document.querySelector('input[name="conductivity"]:checked').value
     ));
+
+    updateDownloadURL(CSV_OUTPUT_AREA.value);
 });
+
+function updateDownloadURL(csvContents) {
+    if (downloadURL !== null) {
+        URL.revokeObjectURL(downloadURL);
+    }
+
+    DOWNLOAD_LINK.classList.remove('disabled');
+
+    const csvBlob = new Blob([csvContents], { type: 'text/csv;charset=utf-8' });
+    downloadURL = URL.createObjectURL(csvBlob);
+    DOWNLOAD_LINK.href = downloadURL;
+    DOWNLOAD_LINK.download = 'mayfly_data.csv';
+}
 
 /**
  * @param {!number} year the year to check
@@ -143,8 +161,10 @@ class Reading {
      */
     toCSV(exportSettings) {
         const time = `${String(this.datetime.getHours()).padStart(2, '0')}:${String(this.datetime.getMinutes()).padStart(2, '0')}`;
-        const datetime = `${this.datetime.getFullYear()}-${this.datetime.getMonth()}-${this.datetime.getDate()} ${time}:00`;
-        const timeSection = `${this.datetime.getFullYear()},${this.datetime.getMonth()},${this.datetime.getDate()},${time},${datetime}`;
+        const month = String(this.datetime.getMonth() + 1);
+        const day = String(this.datetime.getDate());
+        const datetime = `${this.datetime.getFullYear()}-${month.padStart(2, '0')}-${day.padStart(2, '0')} ${time}:00`;
+        const timeSection = `${this.datetime.getFullYear()},${month},${day},"${time}",${datetime}`;
 
         let snowDepth = '';
         let shallowVWC = '';
@@ -576,6 +596,7 @@ class Parser {
         headers += `${snowDepthHeaders},"Tsoil_surf","Tsoil_deep",${shallowVWCHeaders},${deepVWCHeaders}${conductivityHeaders}`;
 
         return headers + '\n'
-            + this.readings.map(reading => reading.toCSV(exportSettings)).join('\n');
+            + this.readings.map(reading => reading.toCSV(exportSettings)).join('\n')
+            + '\n';
     }
 }

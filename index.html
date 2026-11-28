@@ -9,6 +9,7 @@
             <button id="theme-toggle">🌙</button>
             <h1>Mayfly Parser</h1>
         </header>
+
         <label for="start-year">Starting year:</label>
         <input type="text" name="start-year" id="start-year-input" placeholder="e.g. 2026">
         <details>
@@ -46,13 +47,16 @@
                 <code>=IF(A1="","NA",ROUND(0.0003879*A1-0.6956,9))</code>
             </details>
         </details>
-        <!-- TODO: tests -->
-        <textarea id="txt-input-area" placeholder="TXT input"></textarea>
-        <button id="parse-button">Parse!</button>
-        <textarea id="csv-output-area" placeholder="CSV output"></textarea>
-        <textarea id="errors-area" readonly="true" placeholder="Errors (none)"></textarea>
-        <textarea id="warnings-area" readonly="true" placeholder="Warnings (none)"></textarea>
+
+        <textarea id="txt-input-area" placeholder="TXT input" spellcheck="false"></textarea>
+        <button id="parse-button">Parse</button>
+        <textarea id="csv-output-area" placeholder="CSV output" spellcheck="false"></textarea>
+        <a id="download-link" class="disabled">Download CSV</a>
+        <textarea id="errors-area" readonly="true" placeholder="Errors (none)" spellcheck="false"></textarea>
+        <textarea id="warnings-area" readonly="true" placeholder="Warnings (none)" spellcheck="false"></textarea>
+
         <script src="theme.js"></script>
         <script src="main.js"></script>
+        <script src="test.js"></script>
     </body>
 </html>
